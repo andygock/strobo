@@ -1,0 +1,226 @@
+:root {
+  --bar-h: 84px;
+  --pad: 12px;
+  --gap: 10px;
+  --radius: 14px;
+  --border: 1px solid rgba(255, 255, 255, 0.12);
+
+  --bg: #000;
+  --fg: #fff;
+  --muted: rgba(255, 255, 255, 0.7);
+
+  --flash-black: #000;
+  --flash-white: #fff;
+
+  --accent: #7dd3fc;
+  --danger: #fb7185;
+
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Colour Emoji", "Segoe UI Emoji";
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+}
+
+.app {
+  height: 100dvh;
+  width: 100vw;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--bg);
+}
+
+.flash {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--flash-black);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.flash.is-white {
+  background: var(--flash-white);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.overlay h1 {
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  font-size: clamp(26px, 4vw, 44px);
+}
+
+.overlay p {
+  margin: 0;
+  max-width: 60ch;
+  font-size: clamp(14px, 2vw, 16px);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bar {
+  height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+  padding: var(--pad);
+  padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+  border-top: var(--border);
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  gap: var(--gap);
+  align-items: center;
+  grid-template-columns: 1fr 1fr auto;
+}
+
+.group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.labelrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-width: 0;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-colour: var(--accent);
+  margin: 0;
+}
+
+input[type="number"] {
+  width: 86px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+input[type="number"]:focus {
+  border-color: rgba(125, 211, 252, 0.5);
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.18);
+}
+
+.btn {
+  height: 44px;
+  min-width: 112px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.is-running {
+  border-color: rgba(251, 113, 133, 0.5);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12) inset;
+}
+.btn.is-running .dot {
+  background: var(--danger);
+  box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.25) inset,
+    0 0 18px rgba(251, 113, 133, 0.38);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bar-h: 118px;
+  }
+  .bar {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  input[type="number"] {
+    width: 96px;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay p::after {
+    content: " Reduced motion is enabled.";
+  }
+}
